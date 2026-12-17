@@ -1,0 +1,65 @@
+{
+  "format": "campaign-harnesses-v1",
+  "harnesses": {
+    "S1": {
+      "name": "Context-aware baseline",
+      "prompt_sha256": "7d1998c319e7217ed659e22e00a008c97aca2f1b2690352aca6c56c94fc43a0e",
+      "task_instructions_sha256": "e88063c9d3008500863e75d186a878aadf7239e4f5b05f101c662aaf88fc90c2",
+      "origin": {
+        "imported_from": "campaign_v0:S1",
+        "created": "2026-12-11T22:10:12Z"
+      }
+    },
+    "C1": {
+      "name": "Derive Comparable Historical Growth",
+      "prompt_sha256": "ecc360fc28ef380ee2cd3d53fe91cf05e7b8898c2412adc3bb7e2a9b9f7a89d2",
+      "task_instructions_sha256": "51258ebe172752403a73f1705c5e81af41c3b220cace6ffea677826dfd3705ad",
+      "origin": {
+        "key": "01_autonomous-20261212t001317z-16a49a:2",
+        "parent": "S1",
+        "created": "2026-12-12T00:19:23Z"
+      }
+    },
+    "C2": {
+      "name": "Verify Final Numerical Operation",
+      "prompt_sha256": "fdebf26949850417c138575cfe4cd028d03f1bb1126de6074acb2f30d034592a",
+      "task_instructions_sha256": "e88063c9d3008500863e75d186a878aadf7239e4f5b05f101c662aaf88fc90c2",
+      "origin": {
+        "key": "01_autonomous-20261212t001317z-16a49a:3",
+        "parent": "S1",
+        "created": "2026-12-12T00:34:40Z"
+      }
+    },
+    "C3": {
+      "name": "Match Table Roles and Displayed Signs",
+      "prompt_sha256": "c656c6a7610a806e3ead6010141b39bfaf781dc25d04d561c71045e669eaf2c2",
+      "task_instructions_sha256": "51258ebe172752403a73f1705c5e81af41c3b220cace6ffea677826dfd3705ad",
+      "origin": {
+        "key": "01_autonomous-20261212t001317z-16a49a:4",
+        "parent": "S1",
+        "created": "2026-12-12T00:44:16Z"
+      }
+    },
+    "C4": {
+      "name": "Complete and Check Final Answers",
+      "prompt_sha256": "300e0b12cc6742065024fc0114fe4f0960d3fbc42d1454bf8d1619bd55a0db70",
+      "task_instructions_sha256": "51258ebe172752403a73f1705c5e81af41c3b220cace6ffea677826dfd3705ad",
+      "origin": {
+        "key": "01_autonomous-20261212t001317z-16a49a:5",
+        "parent": "C1",
+        "created": "2026-12-12T00:54:30Z"
+      }
+    },
+    "C5": {
+      "name": "Reconcile Stated and Derived Growth",
+      "prompt_sha256": "96ac61eaf743f4c303c8b8343771c2778d4f2b5b0ae6a0e1ec713cc6676ea448",
+      "task_instructions_sha256": "51258ebe172752403a73f1705c5e81af41c3b220cace6ffea677826dfd3705ad",
+      "origin": {
+        "key": "01_autonomous-20261212t001317z-16a49a:6",
+        "parent": "C1",
+        "created": "2026-12-12T09:38:45Z"
+      }
+    }
+  },
+  "schema_sha256": "bdf3cbc87de187c3c42b9195ef84ad00ab2f4b3d8b62828326e6c916424a72a2"
+}

@@ -1,0 +1,30 @@
+# Python and local tooling
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+build/
+dist/
+
+# Local configuration
+.env
+.env.optimizer
+
+# Dataset: downloaded from Hugging Face into data/ (see docs/SETUP.md)
+/data/*
+!/data/.gitkeep
+
+# Solver scratch workspaces
+workspaces/
+
+# Campaign raw outputs stay local: run packages, analysis sessions, history exports and the loop lock
+/experiments/campaigns/*/runs/
+/experiments/campaigns/*/sessions/
+/experiments/campaigns/*/history/
+/experiments/campaigns/*/.loop.lock
+
+# Validation scoring is evaluator-side and never published
+/experiments/campaigns_validation/
+
+# Superseded documentation, kept locally during the rewrite
+/archived/

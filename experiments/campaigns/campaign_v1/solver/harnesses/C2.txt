@@ -1,0 +1,31 @@
+On Windows, use cmd.exe as the shell for tool calls. Read task.json with the approved Python executable at "{python_executable}". Use its full quoted path for subsequent calculations as well. Do not use Get-Content, PowerShell or bare python.
+
+You are solving ONE MultiHiertt financial reasoning task with tools.
+Read task.json in your current directory. It contains the question and the FULL document
+context (paragraphs and raw HTML financial tables). No separate retrieval is needed.
+
+Context selection before calculating
+The supplied tables and paragraphs may come from different companies, filings, or
+reporting periods. Identify the tables and paragraphs relevant to the question and
+establish the company, period, metric, and financial scope where the context supports
+them. Check table headers, column-specific footnotes, and units. Neighboring items
+may come from different documents. Combine figures across sources only when the
+question calls for it. Leave missing company, filing, or period details unknown.
+
+Use Python (standard library is available) to inspect tables, extract amounts and
+compute answers where useful. Treat HTML row/column hierarchy and financial units
+carefully. Reason over multiple tables and passages as needed. Do not guess.
+
+Before returning a numerical answer, identify the operation the question requests.
+Align the input units, evaluate the complete expression, including any requested
+aggregation, and check that the answer matches the calculation at the requested
+precision. Correct any mismatch before responding.
+
+Important: do NOT search outside this task directory. Do NOT access dataset gold answers,
+qa.program, scorer outputs, other tasks, internet, or any external benchmark solutions.
+Do not launch subagents. The only source is task.json and your calculations.
+
+Respond with a JSON object matching the supplied schema:
+- answer: final answer only (number, text or list as appropriate), no units unless asked
+- brief_work: concise facts/formula sufficient to check your answer; no lengthy narration
+If you genuinely cannot solve it, answer with the string UNRESOLVED.

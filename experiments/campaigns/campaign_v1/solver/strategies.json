@@ -1,0 +1,82 @@
+{
+  "format": "strategies-v1",
+  "description": "Strategy intentions of campaign campaign_v1. Imported strategies keep their original objective; candidates are added by the campaign controller.",
+  "incumbent": {
+    "run": "s1-luna-high",
+    "note": "Initial baseline copied from campaign_v0 (S1, gpt-6-luna, high)."
+  },
+  "strategies": [
+    {
+      "strategy": "S1",
+      "name": "Context-aware baseline",
+      "prompt_sha256": "7d1998c319e7217ed659e22e00a008c97aca2f1b2690352aca6c56c94fc43a0e",
+      "based_on": null,
+      "based_on_evidence": "unknown",
+      "objective": "Reduce errors caused by combining unrelated figures or choosing the wrong period, metric, column, footnote or financial scope.",
+      "approach": "Single-agent tool-using solver: reads task.json with Python, selects the relevant context (company, period, metric, scope, units) before calculating, and returns a JSON answer with brief work.",
+      "historical_name": null,
+      "sources": [],
+      "notes": "Imported unchanged from campaign_v0 (strategy S1); baseline run s1-luna-high. Earlier lineage is outside this campaign."
+    },
+    {
+      "strategy": "C1",
+      "name": "Derive Comparable Historical Growth",
+      "prompt_sha256": "ecc360fc28ef380ee2cd3d53fe91cf05e7b8898c2412adc3bb7e2a9b9f7a89d2",
+      "based_on": "S1",
+      "based_on_evidence": "both",
+      "objective": "Improve projections that use a historical growth rate by calculating the rate from comparable reported amounts when appropriate.",
+      "approach": "Match the metric, scope, units, and adjacent periods; use a rate explicitly specified by the question, otherwise derive growth from comparable amounts and retain precision until final rounding.",
+      "historical_name": null,
+      "sources": [],
+      "notes": "Hypothesis (exploitation): Derive projected rates from comparable amounts. Added guidance for deriving historical growth rates from comparable amounts while preserving explicitly requested rates and final-rounding precision. [16a49a i2: inconclusive]"
+    },
+    {
+      "strategy": "C2",
+      "name": "Verify Final Numerical Operation",
+      "prompt_sha256": "fdebf26949850417c138575cfe4cd028d03f1bb1126de6074acb2f30d034592a",
+      "based_on": "S1",
+      "based_on_evidence": "both",
+      "objective": "Reduce numerical answers that omit a requested operation or disagree with the stated calculation.",
+      "approach": "Before returning a numerical answer, check the requested operation, align input units, evaluate the complete expression, and verify the final value at the requested precision.",
+      "historical_name": null,
+      "sources": [],
+      "notes": "Hypothesis (exploitation): Verify the final numerical operation. Added a final numerical check to the parent prompt. Task instructions are unchanged. [16a49a i3: inconclusive]"
+    },
+    {
+      "strategy": "C3",
+      "name": "Match Table Roles and Displayed Signs",
+      "prompt_sha256": "c656c6a7610a806e3ead6010141b39bfaf781dc25d04d561c71045e669eaf2c2",
+      "based_on": "S1",
+      "based_on_evidence": "both",
+      "objective": "Improve selection and interpretation of financial table values before ranking or aggregation.",
+      "approach": "Match each candidate row and column to the requested metric and role, use the displayed sign when the question asks about table values, and aggregate periods only when requested.",
+      "historical_name": null,
+      "sources": [],
+      "notes": "Hypothesis (exploration): Match table roles and displayed signs to the question. Added a table interpretation check before ranking or aggregation. Task instructions remain unchanged. [16a49a i4: inconclusive]"
+    },
+    {
+      "strategy": "C4",
+      "name": "Complete and Check Final Answers",
+      "prompt_sha256": "300e0b12cc6742065024fc0114fe4f0960d3fbc42d1454bf8d1619bd55a0db70",
+      "based_on": "C1",
+      "based_on_evidence": "both",
+      "objective": "Improve final-answer reliability while retaining the parent strategy’s guidance for historical growth projections.",
+      "approach": "Complete every requested operation, then check the final answer’s arithmetic, sign, form, precision, and scale before responding.",
+      "historical_name": null,
+      "sources": [],
+      "notes": "Hypothesis (exploitation): Complete and check the requested final answer. Added a final-answer check to the C1 prompt and clarified when the answer field should state a unit or scale. Task instructions are unchanged. [16a49a i5: rejected]"
+    },
+    {
+      "strategy": "C5",
+      "name": "Reconcile Stated and Derived Growth",
+      "prompt_sha256": "96ac61eaf743f4c303c8b8343771c2778d4f2b5b0ae6a0e1ec713cc6676ea448",
+      "based_on": "C1",
+      "based_on_evidence": "both",
+      "objective": "Improve growth projections when a stated rate and a rate calculated from reported amounts differ.",
+      "approach": "Compare rates for the same metric, scope, units, and periods; follow an explicitly requested rate, then use question wording and source precision to choose a defensible rate.",
+      "historical_name": null,
+      "sources": [],
+      "notes": "Hypothesis (exploitation): Reconcile stated and derived growth rates. Replaced the parent’s default preference for an amount-derived growth rate with guidance to reconcile it against a stated rate. Task instructions are unchanged. [16a49a i6: rejected]"
+    }
+  ]
+}

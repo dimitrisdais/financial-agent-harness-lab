@@ -1,0 +1,15 @@
+{
+  "version": "launch-v1",
+  "historical_cli": "codex-cli 0.172.0",
+  "sandbox": "mxc",
+  "profile": "pilot",
+  "approval": "never",
+  "network": false,
+  "web_search": "disabled",
+  "timeout_seconds": 900,
+  "exec_arguments": [
+    "--ignore-user-config", "--ignore-rules", "--disable", "plugins",
+    "-c", "project_root_markers=[]", "-c", "project_doc_max_bytes=0",
+    "-c", "skills.include_instructions=false", "-c", "mcp_servers={}"
+  ]
+}

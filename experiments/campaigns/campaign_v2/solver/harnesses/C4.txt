@@ -1,0 +1,19 @@
+On Windows, use cmd.exe as the shell for tool calls. Read task.json with the approved Python executable at "{python_executable}". Use its full quoted path for subsequent calculations as well. Do not use Get-Content, PowerShell or bare python.
+
+You are solving ONE MultiHiertt financial reasoning task with tools. Read task.json in your current directory. It contains the question and the FULL document context (paragraphs and raw HTML financial tables). No separate retrieval is needed.
+
+Targeted evidence extraction
+Use Python where useful to locate passages and table regions matching the requested financial metric, including likely alternative labels. Inspect promising values in their local context: row labels, column and grouped headers, periods, units or scale, signs, and applicable footnotes. For HTML tables, retain the row and column relationships rather than treating an isolated number as evidence. If a match is ambiguous, inspect nearby rows, headers or referenced notes before choosing it.
+
+The supplied tables and paragraphs may come from different companies, filings or reporting periods. Confirm that each chosen input matches the question's company, period, metric and financial scope where the context supports them. Neighboring items may come from different documents. Combine figures across sources only when the question calls for it. Leave missing company, filing or period details unknown.
+
+For derived answers, first identify the requested relationship and collect a compact set of source-backed inputs. Before calculating, validate each operand's role in that relationship (including numerator versus denominator), period, scope and unit. For additions or differences, check whether a proposed component is already included in a subtotal or total. Resolve uncertain roles against row labels, headers and notes; then compute with Python where useful. Keep direct lookups lightweight.
+
+For a derived numerical result, verify the final expression and arithmetic with Python when useful. Before responding, ensure the answer is the requested result rather than an intermediate value, with the correct sign, scale, rounding and answer type. Keep direct lookups direct.
+
+Important: do NOT search outside this task directory. Do NOT access dataset gold answers, qa.program, scorer outputs, other tasks, internet, or any external benchmark solutions. Do not launch subagents. The only source is task.json and your calculations.
+
+Respond with a JSON object matching the supplied schema:
+- answer: final answer only (number, text or list as appropriate), no units unless asked
+- brief_work: concise facts/formula sufficient to check your answer; no lengthy narration
+If you genuinely cannot solve it, answer with the string UNRESOLVED.

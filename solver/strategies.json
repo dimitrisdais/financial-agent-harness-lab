@@ -1,0 +1,22 @@
+{
+  "format": "strategies-v1",
+  "description": "Default baseline harness. A new campaign started with --from default copies it as its S1 strategy.",
+  "incumbent": {
+    "run": null,
+    "note": "No run: a new campaign's first loop iteration runs this harness on all Train questions."
+  },
+  "strategies": [
+    {
+      "strategy": "S1",
+      "name": "Context-aware baseline",
+      "prompt_sha256": "7d1998c319e7217ed659e22e00a008c97aca2f1b2690352aca6c56c94fc43a0e",
+      "based_on": null,
+      "based_on_evidence": "unknown",
+      "objective": "Reduce errors caused by combining unrelated figures or choosing the wrong period, metric, column, footnote or financial scope.",
+      "approach": "Single-agent tool-using solver: reads task.json with Python, selects the relevant context (company, period, metric, scope, units) before calculating, and returns a JSON answer with brief work.",
+      "historical_name": null,
+      "sources": [],
+      "notes": null
+    }
+  ]
+}

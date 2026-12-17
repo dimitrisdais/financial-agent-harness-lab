@@ -1,0 +1,1 @@
+Task-specific financial analysis workspace. Only task.json is evidence. Never inspect other directories, reference answers, or evaluation files.

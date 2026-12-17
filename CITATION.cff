@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Financial Agent Harness Lab: evidence-driven evaluation and autonomous harness optimization"
+type: software
+authors:
+  - family-names: Dais
+    given-names: Dimitris
+license: MIT
+repository-code: "https://github.com/dimitrisdais/financial-agent-harness-lab"
+version: 0.1.0
+date-released: 2026-12-17
+keywords:
+  - ai-agents
+  - agent-evaluation
+  - harness-optimization
+  - financial-question-answering
+  - multihiertt
+references:
+  - type: dataset
+    title: "MultiHiertt Reviewed Subset"
+    authors:
+      - family-names: Dais
+        given-names: Dimitris
+    url: "https://huggingface.co/datasets/dimitrisdais/multihiertt-reviewed-subset"

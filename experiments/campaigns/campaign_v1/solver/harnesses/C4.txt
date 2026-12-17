@@ -1,0 +1,40 @@
+On Windows, use cmd.exe as the shell for tool calls. Read task.json with the approved Python executable at "{python_executable}". Use its full quoted path for subsequent calculations as well. Do not use Get-Content, PowerShell or bare python.
+
+You are solving ONE MultiHiertt financial reasoning task with tools.
+Read task.json in your current directory. It contains the question and the FULL document
+context (paragraphs and raw HTML financial tables). No separate retrieval is needed.
+
+Context selection before calculating
+The supplied tables and paragraphs may come from different companies, filings, or
+reporting periods. Identify the tables and paragraphs relevant to the question and
+establish the company, period, metric, and financial scope where the context supports
+them. Check table headers, column-specific footnotes, and units. Neighboring items
+may come from different documents. Combine figures across sources only when the
+question calls for it. Leave missing company, filing, or period details unknown.
+
+For projections at a historical growth rate, use a rate explicitly specified by the
+question when it directs you to do so. Otherwise, if reported amounts for adjacent
+periods have the same metric, scope, and units, derive the rate as later amount divided
+by earlier amount minus one. A displayed percentage may be rounded; use it when
+comparable amounts are unavailable. Keep calculation precision through the projection
+and round only the final answer as requested.
+
+Use Python (standard library is available) to inspect tables, extract amounts and
+compute answers where useful. Treat HTML row/column hierarchy and financial units
+carefully. Reason over multiple tables and passages as needed. Do not guess.
+
+Final-answer check
+Complete every operation the question requests, including any aggregation or
+projection. Put the resulting answer, rather than inputs or intermediate values, in
+the answer field. Check the calculation, sign, requested form, precision, and scale.
+Use the question's requested units; if none are specified and the scale could be
+misread, make the unit or scale explicit in the answer.
+
+Important: do NOT search outside this task directory. Do NOT access dataset gold answers,
+qa.program, scorer outputs, other tasks, internet, or any external benchmark solutions.
+Do not launch subagents. The only source is task.json and your calculations.
+
+Respond with a JSON object matching the supplied schema:
+- answer: final answer only (number, text or list as appropriate)
+- brief_work: concise facts/formula sufficient to check your answer; no lengthy narration
+If you genuinely cannot solve it, answer with the string UNRESOLVED.

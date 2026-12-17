@@ -1,0 +1,70 @@
+{
+  "format": "strategies-v1",
+  "description": "Strategy intentions of campaign campaign_v2. Imported strategies keep their original objective; candidates are added by the campaign controller.",
+  "incumbent": {
+    "run": "x008-c4-full",
+    "note": "Promoted C4 in session 01_autonomous-20261212t150433z-fcb24d iteration 7: full Train verified mean 45.5 vs incumbent 43.0 (of 52); gain 2.5; screening: no screening"
+  },
+  "strategies": [
+    {
+      "strategy": "S1",
+      "name": "Context-aware baseline",
+      "prompt_sha256": "7d1998c319e7217ed659e22e00a008c97aca2f1b2690352aca6c56c94fc43a0e",
+      "based_on": null,
+      "based_on_evidence": "unknown",
+      "objective": "Reduce errors caused by combining unrelated figures or choosing the wrong period, metric, column, footnote or financial scope.",
+      "approach": "Single-agent tool-using solver: reads task.json with Python, selects the relevant context (company, period, metric, scope, units) before calculating, and returns a JSON answer with brief work.",
+      "historical_name": null,
+      "sources": [],
+      "notes": "Imported unchanged from campaign_v0 (strategy S1); baseline run s1-luna-high. Earlier lineage is outside this campaign."
+    },
+    {
+      "strategy": "C1",
+      "name": "Question-First Evidence Workflow",
+      "prompt_sha256": "d2d649e8646030fb3796e1f4f5aa2f954da78258eb81daf352cf0c67614430d1",
+      "based_on": "S1",
+      "based_on_evidence": "both",
+      "objective": "Improve source selection and calculation reliability by working backward from the requested answer.",
+      "approach": "Identify the answer form and operation, match each required input to source evidence with its period, scope and units, then calculate and check the result.",
+      "historical_name": null,
+      "sources": [],
+      "notes": "Hypothesis (exploitation): Question-first evidence and calculation workflow. Replaced overlapping context cautions with a four-step workflow that starts with the requested answer, maps required inputs to evidence, calculates, and checks the result. Kept the task instructions unchanged. [fcb24d i4: rejected]"
+    },
+    {
+      "strategy": "C2",
+      "name": "Targeted Table Evidence Extraction",
+      "prompt_sha256": "bef70f11dc4b6c984fb78a70167e04ab98b9b5fda86bd0120ccb9a4335f38218",
+      "based_on": "S1",
+      "based_on_evidence": "both",
+      "objective": "Improve selection of financial inputs from noisy paragraphs and raw tables.",
+      "approach": "Locate likely evidence with Python, inspect each candidate with its headers, period, units and footnotes, then calculate from a compact set of matched inputs.",
+      "historical_name": null,
+      "sources": [],
+      "notes": "Hypothesis (exploration): Targeted extraction of financial evidence. Replaced the broad context-selection section with a targeted extraction workflow. Task instructions remain unchanged. [fcb24d i5: inconclusive]"
+    },
+    {
+      "strategy": "C3",
+      "name": "Verify Final Result and Answer Form",
+      "prompt_sha256": "5be8de3dcc708d5c72e10de12a4ee21a42111f717a77336bc083a2e07928dbe3",
+      "based_on": "C2",
+      "based_on_evidence": "both",
+      "objective": "Reduce arithmetic and answer-format errors in derived financial results while keeping direct lookups lightweight.",
+      "approach": "Add a focused final check for the complete calculation, requested result, sign, scale, rounding and answer type.",
+      "historical_name": null,
+      "sources": [],
+      "notes": "Hypothesis (exploitation): Verify the final calculation and answer form. Added one final verification paragraph to the C2 prompt; task instructions are unchanged. [fcb24d i6: inconclusive]"
+    },
+    {
+      "strategy": "C4",
+      "name": "Validate Operands Before Calculation",
+      "prompt_sha256": "5a0ab14bac0650dda1d855966ea2d68f71a89e88f48d754e4cb929ef12cfeff5",
+      "based_on": "C3",
+      "based_on_evidence": "both",
+      "objective": "Reduce derived-answer errors caused by selecting financially mismatched inputs.",
+      "approach": "Before calculating, match each operand to its role, period, scope and unit; check numerator and denominator placement and whether components are already included in totals.",
+      "historical_name": null,
+      "sources": [],
+      "notes": "Hypothesis (exploration): Validate financial operands before calculation. Replaced the calculation preparation paragraph with an explicit operand check before computing. Retained the parent strategy's evidence extraction and final-answer checks. [fcb24d i7: accepted]"
+    }
+  ]
+}

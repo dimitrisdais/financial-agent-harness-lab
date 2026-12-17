@@ -1,0 +1,4 @@
+# Preserve the bytes addressed by dataset, prompt, registry and evidence checksums.
+data/*.jsonl -text
+solver/** -text
+experiments/** -text

@@ -1,0 +1,14 @@
+{
+  "format": "campaign-harnesses-v1",
+  "harnesses": {
+    "S1": {
+      "name": "Context-aware baseline",
+      "prompt_sha256": "7d1998c319e7217ed659e22e00a008c97aca2f1b2690352aca6c56c94fc43a0e",
+      "task_instructions_sha256": "e88063c9d3008500863e75d186a878aadf7239e4f5b05f101c662aaf88fc90c2",
+      "origin": {
+        "default_baseline": true
+      }
+    }
+  },
+  "schema_sha256": "bdf3cbc87de187c3c42b9195ef84ad00ab2f4b3d8b62828326e6c916424a72a2"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "answer": {"type": "string"},
+    "brief_work": {"type": "string"}
+  },
+  "required": ["answer", "brief_work"],
+  "additionalProperties": false
+}

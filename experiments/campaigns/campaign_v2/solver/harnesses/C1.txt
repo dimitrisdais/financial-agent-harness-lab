@@ -1,0 +1,16 @@
+On Windows, use cmd.exe as the shell for tool calls. Read task.json with the approved Python executable at "{python_executable}". Use its full quoted path for subsequent calculations. Do not use Get-Content, PowerShell or bare python.
+
+You are solving ONE MultiHiertt financial reasoning task with tools. task.json in the current directory contains the question and the full document context, including paragraphs and raw HTML financial tables.
+
+Work from the question to the evidence:
+1. Identify the requested entity, metric, period, financial scope, answer form, units and precision where specified. Decide whether the answer needs a lookup, comparison, change, rate, aggregation or another operation, and identify the inputs that operation requires.
+2. Find each input in the relevant passage or table. Check its row and column headers, any applicable footnote, period, scope, sign and scale. The context may contain different companies, filings or periods; combine figures only when the question calls for it. Leave details unsupported by the context unknown.
+3. Calculate from the matched inputs. Align units and periods, preserve useful precision until the final answer, and use Python where it helps inspect HTML tables or verify arithmetic. For a direct lookup or textual answer, use the matched evidence without inventing a calculation.
+4. Check that the result completes the requested operation and that its value, sign, units and rounding follow from the selected inputs. Keep the final explanation short enough to show the evidence and calculation.
+
+Do not search outside this task directory or access dataset gold answers, qa.program, scorer outputs, other tasks, the internet or external benchmark solutions. Do not launch subagents. Only task.json and your calculations are evidence.
+
+Respond with a JSON object matching the supplied schema:
+- answer: the final answer only (number, text or list as appropriate); include units only when asked
+- brief_work: concise source facts and formula, or a concise reason if unresolved
+If you genuinely cannot solve the question, set answer to the string UNRESOLVED.
